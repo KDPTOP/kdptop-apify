@@ -1,0 +1,94 @@
+{
+  "actorSpecification": 1,
+  "name": "amazon-kdp-new-release-breakouts",
+  "title": "Amazon KDP New Release Breakouts (new books already on Best Sellers)",
+  "description": "Books released in the last 1 to 90 days that have already reached an Amazon Best Sellers list, with estimated sales, reviews, price and the author's track record. Filter by store, genre direction, book type, review count, price and self-published only. Data from KDPTop's daily tracking.",
+  "version": "1.0",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "Breakout books",
+      "views": {
+        "overview": {
+          "title": "Breakouts",
+          "transformation": {
+            "fields": [
+              "title",
+              "author",
+              "price",
+              "review_count",
+              "sales_rank",
+              "est_monthly_units",
+              "est_monthly_revenue",
+              "best_rank",
+              "path",
+              "first_new_release_at",
+              "first_best_seller_at",
+              "asin",
+              "url"
+            ]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "title": {
+                "label": "Title",
+                "format": "text"
+              },
+              "author": {
+                "label": "Author",
+                "format": "text"
+              },
+              "price": {
+                "label": "Price (USD)",
+                "format": "number"
+              },
+              "review_count": {
+                "label": "Ratings",
+                "format": "number"
+              },
+              "sales_rank": {
+                "label": "Best Sellers Rank",
+                "format": "number"
+              },
+              "est_monthly_units": {
+                "label": "Est. copies a month",
+                "format": "number"
+              },
+              "est_monthly_revenue": {
+                "label": "Est. revenue a month (USD)",
+                "format": "number"
+              },
+              "best_rank": {
+                "label": "Best list rank",
+                "format": "number"
+              },
+              "path": {
+                "label": "Category it ranked best in",
+                "format": "text"
+              },
+              "first_new_release_at": {
+                "label": "First seen as new",
+                "format": "date"
+              },
+              "first_best_seller_at": {
+                "label": "Reached Best Sellers",
+                "format": "date"
+              },
+              "asin": {
+                "label": "ASIN",
+                "format": "text"
+              },
+              "url": {
+                "label": "Amazon page",
+                "format": "link"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

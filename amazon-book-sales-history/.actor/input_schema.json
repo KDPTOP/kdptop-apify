@@ -1,0 +1,48 @@
+{
+  "title": "Amazon Book Details & Sales History",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "asins": {
+      "title": "Books",
+      "type": "array",
+      "description": "ASINs (the 10 characters after /dp/ in an Amazon link) or Amazon book links.",
+      "editor": "stringList",
+      "prefill": ["B0CRQHRDK1"]
+    },
+    "metrics": {
+      "title": "History to include",
+      "type": "array",
+      "description": "Each one is a day-by-day series. Leave empty for details and current estimates only.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": ["rank", "price", "reviews", "rating"],
+        "enumTitles": ["Sales rank (BSR)", "Price", "Number of ratings", "Star rating"]
+      },
+      "default": ["rank"]
+    },
+    "days": {
+      "title": "Days of history",
+      "type": "integer",
+      "description": "How far back to go.",
+      "minimum": 1,
+      "maximum": 365,
+      "default": 90
+    },
+    "oneRowPerDay": {
+      "title": "One row per book and day",
+      "type": "boolean",
+      "description": "Off: one item per book with the history inside it. On: a flat table with one row per book and day, ready for a spreadsheet or a chart.",
+      "default": false
+    },
+    "apiKey": {
+      "title": "Your own KDPTop API key (optional)",
+      "type": "string",
+      "description": "Leave empty to use this Actor as it is. With your own key from kdptop.com/developer the calls run under your KDPTop plan.",
+      "editor": "textfield",
+      "isSecret": true
+    }
+  },
+  "required": ["asins"]
+}

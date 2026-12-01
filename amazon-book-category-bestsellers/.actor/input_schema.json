@@ -1,0 +1,55 @@
+{
+  "title": "Amazon Book Category Best Sellers",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "categories": {
+      "title": "Categories",
+      "type": "array",
+      "description": "Category names (for example Cozy Mystery), Amazon category ids (browse node ids) or links to an Amazon Best Sellers page. A name is matched to the closest Amazon category.",
+      "editor": "stringList",
+      "prefill": ["Cozy Mystery"]
+    },
+    "store": {
+      "title": "Store, when a category is given by name",
+      "type": "string",
+      "description": "The same category name often exists for print books and for Kindle eBooks.",
+      "editor": "select",
+      "enum": ["books", "kindle"],
+      "enumTitles": ["Books (print)", "Kindle Store (eBooks)"],
+      "default": "books"
+    },
+    "listType": {
+      "title": "List",
+      "type": "string",
+      "description": "Top 100 Free exists for Kindle categories only.",
+      "editor": "select",
+      "enum": ["best", "new", "free"],
+      "enumTitles": ["Best Sellers", "New Releases", "Top 100 Free (Kindle)"],
+      "default": "best"
+    },
+    "maxBooksPerCategory": {
+      "title": "Books per category",
+      "type": "integer",
+      "description": "How many books to return from the top of each list.",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 100
+    },
+    "date": {
+      "title": "As of date (optional)",
+      "type": "string",
+      "description": "YYYY-MM-DD: the list as it was on that day. Leave empty for the latest.",
+      "editor": "textfield",
+      "pattern": "^$|^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "apiKey": {
+      "title": "Your own KDPTop API key (optional)",
+      "type": "string",
+      "description": "Leave empty to use this Actor as it is. With your own key from kdptop.com/developer the calls run under your KDPTop plan.",
+      "editor": "textfield",
+      "isSecret": true
+    }
+  },
+  "required": ["categories"]
+}

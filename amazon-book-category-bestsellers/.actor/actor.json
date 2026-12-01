@@ -1,0 +1,42 @@
+{
+  "actorSpecification": 1,
+  "name": "amazon-book-category-bestsellers",
+  "title": "Amazon Book Category Best Sellers (with sales estimates)",
+  "description": "The Best Sellers, New Releases or Top 100 Free list of any Amazon Books or Kindle category, with each book's price, reviews, sales rank and estimated monthly sales. No scraping, no proxies: the data comes from KDPTop's daily tracking.",
+  "version": "1.0",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "Books on the lists",
+      "views": {
+        "overview": {
+          "title": "Books",
+          "transformation": {
+            "fields": ["rank", "image_url", "title", "author", "price", "review_count", "rating", "sales_rank", "est_monthly_units", "est_monthly_revenue", "category", "list_type", "asin", "url"]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "rank": { "label": "Rank", "format": "number" },
+              "image_url": { "label": "Cover", "format": "image" },
+              "title": { "label": "Title", "format": "text" },
+              "author": { "label": "Author", "format": "text" },
+              "price": { "label": "Price (USD)", "format": "number" },
+              "review_count": { "label": "Ratings", "format": "number" },
+              "rating": { "label": "Stars", "format": "number" },
+              "sales_rank": { "label": "Best Sellers Rank", "format": "number" },
+              "est_monthly_units": { "label": "Est. copies a month", "format": "number" },
+              "est_monthly_revenue": { "label": "Est. revenue a month (USD)", "format": "number" },
+              "category": { "label": "Category", "format": "text" },
+              "list_type": { "label": "List", "format": "text" },
+              "asin": { "label": "ASIN", "format": "text" },
+              "url": { "label": "Amazon page", "format": "link" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

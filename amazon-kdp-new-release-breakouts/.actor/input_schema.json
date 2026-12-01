@@ -1,0 +1,92 @@
+{
+  "title": "Amazon KDP New Release Breakouts",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "days": {
+      "title": "Released within (days)",
+      "type": "integer",
+      "description": "Books first seen on a New Releases list within this many days.",
+      "minimum": 1,
+      "maximum": 90,
+      "default": 30
+    },
+    "store": {
+      "title": "Store",
+      "type": "string",
+      "editor": "select",
+      "description": "Print books, Kindle eBooks or both.",
+      "enum": ["", "books", "kindle"],
+      "enumTitles": ["Both", "Books (print)", "Kindle Store (eBooks)"],
+      "default": ""
+    },
+    "category": {
+      "title": "Inside a category (optional)",
+      "type": "string",
+      "description": "A category name, id or Amazon Best Sellers link: only books on lists inside it.",
+      "editor": "textfield"
+    },
+    "direction": {
+      "title": "Writing directions (optional)",
+      "type": "string",
+      "description": "Codes separated by commas, for example cozy_mystery, romantasy, kids_coloring. The run log lists all codes when one is not recognised.",
+      "editor": "textfield"
+    },
+    "bookType": {
+      "title": "Book types (optional)",
+      "type": "string",
+      "description": "Codes separated by commas, for example coloring, word_search, picture_book.",
+      "editor": "textfield"
+    },
+    "indieOnly": {
+      "title": "Self-published only",
+      "type": "boolean",
+      "description": "Only books published through KDP or by an independent author.",
+      "default": false
+    },
+    "maxReviews": {
+      "title": "At most this many ratings (optional)",
+      "type": "integer",
+      "description": "Find books that broke in without a pile of reviews.",
+      "minimum": 0
+    },
+    "minPrice": {
+      "title": "Lowest price, USD (optional)",
+      "type": "string",
+      "description": "For example 2.99",
+      "editor": "textfield",
+      "pattern": "^$|^\\d+(\\.\\d{1,2})?$"
+    },
+    "maxPrice": {
+      "title": "Highest price, USD (optional)",
+      "type": "string",
+      "description": "For example 14.99",
+      "editor": "textfield",
+      "pattern": "^$|^\\d+(\\.\\d{1,2})?$"
+    },
+    "sort": {
+      "title": "Order by",
+      "type": "string",
+      "editor": "select",
+      "description": "What comes first.",
+      "enum": ["best_rank", "sales", "first_best_at", "first_new_release_at", "review_count"],
+      "enumTitles": ["Best list rank", "Estimated sales", "Newest on Best Sellers", "Newest release", "Number of ratings"],
+      "default": "best_rank"
+    },
+    "maxItems": {
+      "title": "Books to return",
+      "type": "integer",
+      "description": "How many books at most.",
+      "minimum": 1,
+      "maximum": 2000,
+      "default": 100
+    },
+    "apiKey": {
+      "title": "Your own KDPTop API key (optional)",
+      "type": "string",
+      "description": "Leave empty to use this Actor as it is. With your own key from kdptop.com/developer the calls run under your KDPTop plan.",
+      "editor": "textfield",
+      "isSecret": true
+    }
+  }
+}

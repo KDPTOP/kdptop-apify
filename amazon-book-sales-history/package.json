@@ -1,0 +1,11 @@
+{
+  "name": "amazon-book-sales-history",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Apify Actor on KDPTop data (https://kdptop.com)",
+  "engines": { "node": ">=20" },
+  "dependencies": { "apify": "^3.2.0" },
+  "scripts": { "start": "node src/main.js" },
+  "license": "MIT"
+}
